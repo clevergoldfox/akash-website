@@ -2,45 +2,8 @@ import { Menu, Transition } from "@headlessui/react";
 import { Fragment } from "react";
 
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
-import clsx from "clsx";
-import { ArrowRightCircle, BadgeHelp, Codesandbox } from "lucide-react";
-
-const networkItems = [
-  {
-    icon: BadgeHelp,
-    title: "About Akash",
-    description: "Discover how Akash works",
-    link: "/about/general-information/",
-  },
-  {
-    icon: Codesandbox,
-    title: "Providers",
-    description: "Your customers' data will be safe and secure",
-    link: "/about/providers/",
-  },
-  {
-    customIcon: (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-      >
-        <path
-          d="M18.09 13.63C19.0353 13.2776 19.8765 12.6925 20.5358 11.9288C21.195 11.1651 21.6511 10.2476 21.8617 9.26093C22.0724 8.2743 22.0309 7.25048 21.741 6.28415C21.4512 5.31782 20.9223 4.44018 20.2034 3.73239C19.4845 3.0246 18.5987 2.50951 17.628 2.23477C16.6572 1.96003 15.6329 1.9345 14.6497 2.16054C13.6665 2.38658 12.7561 2.8569 12.0028 3.528C11.2495 4.1991 10.6776 5.04931 10.34 6M14 16C14 12.6863 11.3137 10 8 10C4.68629 10 2 12.6863 2 16C2 19.3137 4.68629 22 8 22C11.3137 22 14 19.3137 14 16Z"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
-    ),
-    title: "$AKT Token",
-    description: "Understand the role of $AKT token",
-    link: "/token",
-  },
-];
+import { ArrowRightCircle } from "lucide-react";
+import { networkItems } from "./links";
 
 const PopOverNavItemNetwork = () => {
   return (
@@ -127,37 +90,3 @@ const PopOverNavItemNetwork = () => {
 };
 
 export default PopOverNavItemNetwork;
-
-export const NetworkNavbar = ({ pathname }: { pathname: string }) => {
-  return (
-    <div className="border-y">
-      <div className="container flex">
-        {networkItems.map((item, i: any) => {
-          return (
-            <a
-              key={i}
-              href={item.link}
-              target={item.link.startsWith("http") ? "_blank" : "_self"}
-              className={clsx(
-                "flex cursor-pointer items-center gap-2  p-4 text-para    ",
-                pathname === item.link ||
-                  pathname?.split("/")[2] === item.link?.split("/")[2]
-                  ? "border-b-2 border-foreground "
-                  : "",
-              )}
-            >
-              {item.icon ? (
-                <item.icon size={24} strokeWidth={1.5} />
-              ) : (
-                item.customIcon
-              )}
-              <h1 className="text-sm font-medium text-foreground">
-                {item.title}
-              </h1>
-            </a>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
